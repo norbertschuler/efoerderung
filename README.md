@@ -1,16 +1,9 @@
-# React + Vite
+This is an example in **German language** of a simple app to check for the amount of subventions to buy an electric car in Germany. It is a simple Vite app build mostly by https://chatgpt.com/share/696e385b-bef0-8009-beac-de9390be7594 with some smaller modifications. While the code worked out of the box, the instructions to set up the package locally had some issues due to ChatGPT not knowing the latest version of the tools. My logic modifications added what ChatGPT was not apple to find out itself from the article https://www.heise.de/news/Wie-bekomme-ich-E-Auto-Foerderung-Ministerium-gibt-Details-bekannt-11145697.html.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+It took only a few minutes to generate the code and it is a good starting point for a simple app. It should demonstrate how easy it is to generate code with ChatGPT. But you should know the tools and frameworks for e.g. tailwindcss to be able to fix issues with the setup. And you should check your business requirements manually to be sure ChatGPT got everything right.
 
-Currently, two official plugins are available:
+# Commands to init and start Next.js frontend
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    cd efoerderung
+    npm install
+    npm run dev
