@@ -2,7 +2,7 @@ This is an example in **German language** of a simple app to check for the amoun
 
 It took only a few minutes to generate the code and it is a good starting point for a simple app. It should demonstrate how easy it is to generate code with ChatGPT. But you should know the tools and frameworks for e.g. tailwindcss to be able to fix issues with the setup. And you should check your business requirements manually to be sure ChatGPT got everything right.
 
-# Commands to init and start Next.js frontend
+# Commands to init and start frontend
 
     cd efoerderung
     npm install
