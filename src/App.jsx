@@ -10,11 +10,17 @@ export default function FoerdercheckApp() {
   const [vehicleType, setVehicleType] = useState("BEV");
   const [range, setRange] = useState(0);
   const [hold36, setHold36] = useState(true);
+  const [licenseDate, setLicenseDate] = useState(true);
   const [result, setResult] = useState(null);
 
   const calculateFunding = () => {
     if (!hold36) {
       setResult({ total: 0, reason: "Mindesthaltedauer von 36 Monaten nicht erfüllt." });
+      return;
+    }
+
+    if (!licenseDate) {
+      setResult({ total: 0, reason: "Förderung erst mit Zulassung ab dem 1. Januar 2026." });
       return;
     }
 
@@ -27,6 +33,12 @@ export default function FoerdercheckApp() {
         setResult({ total: 0, reason: "Hybridfahrzeuge benötigen mindestens 80 km elektrische Reichweite." });
         return;
       }
+    }
+
+    let threshold = 80000 + Math.min(children, 2) * 5000
+    if (income > threshold) {
+      setResult({ total: 0, reason: "Förderobergrenze überschritten." });
+      return;
     }
 
     let incomeBonus = 0;
@@ -80,6 +92,19 @@ export default function FoerdercheckApp() {
           <div className="space-y-2">
             <label>Mindesthaltedauer 36 Monate?</label>
             <Select value={hold36 ? "yes" : "no"} onValueChange={(v) => setHold36(v === "yes")}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="yes">Ja</SelectItem>
+                <SelectItem value="no">Nein</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <label>Zulassung ab dem 1. Januar 2026?</label>
+            <Select value={licenseDate ? "yes" : "no"} onValueChange={(v) => setLicenseDate(v === "yes")}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
